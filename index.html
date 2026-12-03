@@ -3615,7 +3615,7 @@ const CATS_SVG = `<svg class="cats" viewBox="0 0 360 270" role="img" aria-label=
   </g>
   <g transform="translate(178 40) scale(1.7)"><path class="heart" style="animation-delay:0s" d="M0 -3C-5 -10 -15 -3 0 9C15 -3 5 -10 0 -3Z" fill="#F4719B" stroke="#4B2E63" stroke-width="1.76" stroke-linejoin="round"/></g><g transform="translate(98 26) scale(1)"><path class="heart" style="animation-delay:0.7s" d="M0 -3C-5 -10 -15 -3 0 9C15 -3 5 -10 0 -3Z" fill="#C9B2F2" stroke="#4B2E63" stroke-width="3.00" stroke-linejoin="round"/></g><g transform="translate(270 26) scale(1.1)"><path class="heart" style="animation-delay:1.2s" d="M0 -3C-5 -10 -15 -3 0 9C15 -3 5 -10 0 -3Z" fill="#F7A8C4" stroke="#4B2E63" stroke-width="2.73" stroke-linejoin="round"/></g><g transform="translate(62 64) scale(0.8)"><path class="heart" style="animation-delay:1.8s" d="M0 -3C-5 -10 -15 -3 0 9C15 -3 5 -10 0 -3Z" fill="#F7A8C4" stroke="#4B2E63" stroke-width="3.75" stroke-linejoin="round"/></g><g transform="translate(306 70) scale(0.8)"><path class="heart" style="animation-delay:0.4s" d="M0 -3C-5 -10 -15 -3 0 9C15 -3 5 -10 0 -3Z" fill="#C9B2F2" stroke="#4B2E63" stroke-width="3.75" stroke-linejoin="round"/></g>
 </svg>`;
-const APP_VERSION = "2.5.3";
+const APP_VERSION = "2.5.4";
 const UPD = { label:"Check for updates", busy:false, ready:false };
 async function checkUpdate() {
   if (UPD.busy) return;
@@ -3661,6 +3661,7 @@ function renderHome() {
     <div class="today-acts">
       ${DB.active ? `<button class="btn primary" data-act="tab" data-tab="quiz">Resume quiz</button>` : `<button class="btn primary" data-act="quick" data-kind="mix">Quick 10 questions</button>`}
       <button class="btn" data-act="quick" data-kind="weak">Drill weak areas</button>
+      <button class="btn" data-act="gamesGo">🎮 Play games</button>
     </div>
   </section>
   <section class="panel snap">
@@ -4647,6 +4648,7 @@ function drill(cat, topic) {
   startSession({ exam:"custom", label:"Drill: " + (cat ? CATS[cat] : TOPICS[topic]), mode:"tutor", qs, pass:profile("custom").pass });
 }
 const ACT = {
+  gamesGo: () => go("study", "games"),
   checkUpdate: () => checkUpdate(),
   mode: t => { go(t.dataset.mode, MODES[t.dataset.mode].tabs[0][0]); },
   tab: t => { const tab = t.dataset.tab; const mode = Object.keys(MODES).find(m => MODES[m].tabs.some(x => x[0] === tab)); if (tab === "log") UI.logView = null; go(mode, tab); },
